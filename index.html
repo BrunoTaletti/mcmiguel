@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#981f29">
   <title>McMiguel</title>
-  <link rel="icon" type="image/png" href="mcdonalds-128px.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="icon" type="image/png" href="assets/icons/mcdonalds-128px.png">
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="vendor/qrcode/qrcode.js" defer></script>
+  <script src="scripts/app.js" defer></script>
 </head>
 <body>
-  <header class="top"><div class="wrap brand"><span class="brand-icon" aria-hidden="true"><img src="mcdonalds-128px.png"></span><strong>McMiguel<span>.</span></strong></div></header>
+  <header class="top"><div class="wrap brand"><span class="brand-icon" aria-hidden="true"><img src="assets/icons/mcdonalds-128px.png" alt=""></span><strong>McMiguel<span>.</span></strong><button type="button" class="secondary" id="manage">Gerenciar</button></div></header>
   <main class="wrap">
     <section class="hero" aria-labelledby="welcome">
       <div><p class="ticket" id="ticket"></p><h1 id="welcome">Bora montar<br>um pedido?</h1><p>Escolha os favoritos do cliente no cardápio.</p></div>
-      <div class="hero-art" aria-hidden="true">🍔<span>🍟</span></div>
+      <img class="hero-art" src="assets/images/combo.png" alt="Combo do McDonald's com Big Mac, McFritas e Coca-Cola">
     </section>
     <div class="layout">
       <section aria-labelledby="menu-title">
@@ -27,21 +28,61 @@
         <ul id="lines" aria-label="Itens do pedido"></ul>
         <div class="total"><span>Total</span><strong id="total" aria-live="polite">R$ 0,00</strong></div>
         <fieldset><legend>Forma de pagamento</legend><div class="payment-options">
-          <label><input type="radio" name="payment" value="Pix"><span>Pix</span></label>
-          <label><input type="radio" name="payment" value="Crédito"><span>Crédito</span></label>
-          <label><input type="radio" name="payment" value="Débito"><span>Débito</span></label>
+          <label><input type="radio" name="payment" value="Pix"><span><img src="assets/icons/pix.svg" alt="">Pix</span></label>
+          <label><input type="radio" name="payment" value="Crédito"><span><img src="assets/icons/card.svg" alt="">Crédito</span></label>
+          <label><input type="radio" name="payment" value="Débito"><span><img src="assets/icons/card.svg" alt="">Débito</span></label>
         </div></fieldset>
         <button type="button" class="primary" id="finish" disabled>Finalizar pedido</button>
       </section>
     </div>
   </main>
   <dialog id="payment-dialog" aria-labelledby="payment-title">
-    <div class="dialog-icon" aria-hidden="true">💳</div>
+    <img class="dialog-icon" id="payment-icon" src="assets/icons/card.svg" alt="">
     <h2 id="payment-title">Aguardando pagamento</h2>
     <p id="payment-details"></p>
-    <p>Use a maquininha e confirme aqui quando o cliente pagar.</p>
+    <p id="card-instructions">Use a maquininha e confirme aqui quando o cliente pagar.</p>
+    <div id="pix-payment" hidden>
+      <p>Pix simulado</p>
+      <div id="pix-qr"></div>
+      <p id="pix-time" role="timer" aria-label="Tempo restante"></p>
+    </div>
+    <p id="payment-error" role="alert" hidden></p>
+    <button type="button" class="primary" id="renew-pix" hidden>Gerar novo QR Code</button>
     <button type="button" class="primary" id="confirm" autofocus>Confirmar pagamento</button>
     <button type="button" class="back" id="back">Voltar ao pedido</button>
+  </dialog>
+  <dialog id="admin" aria-labelledby="admin-title">
+    <div class="order-heading"><h2 id="admin-title">Gerenciar</h2><button type="button" class="secondary" id="close-admin">Fechar</button></div>
+    <section aria-labelledby="summary-title">
+      <h3 id="summary-title">Resumo de vendas</h3>
+      <dl class="metrics" id="metrics"></dl>
+      <div class="charts">
+        <div><h4>Faturamento por pagamento</h4><ul id="payment-chart"></ul></div>
+        <div><h4>Pedidos por dia · últimos 7 dias</h4><ul id="daily-chart"></ul></div>
+      </div>
+    </section>
+    <section aria-labelledby="history-title">
+      <h3 id="history-title">Pedidos confirmados</h3>
+      <div id="history"></div>
+    </section>
+    <section aria-labelledby="catalog-title">
+      <h3 id="catalog-title">Itens do cardápio</h3>
+      <form id="item-form">
+        <h4 id="form-title">Novo item</h4>
+        <div class="form-grid">
+          <label>Nome <input name="name" required maxlength="80"></label>
+          <label>Preço (R$) <input name="price" inputmode="decimal" required placeholder="12,00"></label>
+          <label class="full">Descrição <textarea name="description" rows="2" maxlength="280"></textarea></label>
+          <label>URL da imagem <input name="image" type="url" placeholder="https://"></label>
+          <label>Ou arquivo de imagem <input name="file" type="file" accept="image/*"></label>
+          <label class="full"><input name="resetImage" type="checkbox"> Usar imagem padrão</label>
+        </div>
+        <button type="submit" class="primary">Salvar item</button>
+        <button type="button" class="back" id="cancel-edit" hidden>Cancelar edição</button>
+        <p id="admin-feedback" role="status"></p>
+      </form>
+      <ul id="admin-items"></ul>
+    </section>
   </dialog>
   <dialog id="success" class="success" aria-labelledby="success-title">
     <div class="confetti" id="confetti" aria-hidden="true"></div>
