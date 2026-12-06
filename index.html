@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#981f29">
+  <title>McMiguel</title>
+  <link rel="icon" type="image/png" href="mcdonalds-128px.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><span class="brand-icon" aria-hidden="true"><img src="mcdonalds-128px.png"></span><strong>McMiguel<span>.</span></strong></div></header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="welcome">
+      <div><p class="ticket" id="ticket"></p><h1 id="welcome">Bora montar<br>um pedido?</h1><p>Escolha os favoritos do cliente no cardápio.</p></div>
+      <div class="hero-art" aria-hidden="true">🍔<span>🍟</span></div>
+    </section>
+    <div class="layout">
+      <section aria-labelledby="menu-title">
+        <h2 id="menu-title">Cardápio</h2>
+        <div class="products" id="products"></div>
+      </section>
+      <section class="order" aria-labelledby="order-title">
+        <div class="order-heading"><h2 id="order-title">Seu pedido</h2><button type="button" class="clear" id="clear" disabled>Limpar</button></div>
+        <p id="empty">Adicione um item do cardápio para começar.</p>
+        <ul id="lines" aria-label="Itens do pedido"></ul>
+        <div class="total"><span>Total</span><strong id="total" aria-live="polite">R$ 0,00</strong></div>
+        <fieldset><legend>Forma de pagamento</legend><div class="payment-options">
+          <label><input type="radio" name="payment" value="Pix"><span>Pix</span></label>
+          <label><input type="radio" name="payment" value="Crédito"><span>Crédito</span></label>
+          <label><input type="radio" name="payment" value="Débito"><span>Débito</span></label>
+        </div></fieldset>
+        <button type="button" class="primary" id="finish" disabled>Finalizar pedido</button>
+      </section>
+    </div>
+  </main>
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <div class="dialog-icon" aria-hidden="true">💳</div>
+    <h2 id="payment-title">Aguardando pagamento</h2>
+    <p id="payment-details"></p>
+    <p>Use a maquininha e confirme aqui quando o cliente pagar.</p>
+    <button type="button" class="primary" id="confirm" autofocus>Confirmar pagamento</button>
+    <button type="button" class="back" id="back">Voltar ao pedido</button>
+  </dialog>
+  <dialog id="success" class="success" aria-labelledby="success-title">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="success-content">
+      <span class="check" aria-hidden="true">✓</span>
+      <h2 id="success-title">Pedido feito com sucesso!</h2>
+      <p>Pagamento confirmado. Próximo cliente!</p>
+      <button type="button" id="restart" autofocus>Novo pedido</button>
+    </div>
+  </dialog>
+</body>
+</html>
